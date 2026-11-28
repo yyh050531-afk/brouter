@@ -81,9 +81,9 @@ private static final int degrees = 5;
     }
 
     String fileName = indexLine.substring(indexLine.indexOf('"') + 1, indexLine.lastIndexOf('"'));
-   int fileSizeStart = indexLine.lastIndexOf(" ") + 1;
-   String fileSizeText = indexLine.substring(fileSizeStart);
-   int fileSize = Integer.parseInt(fileSizeText);
+   int start = indexLine.lastIndexOf(" ") + 1;
+   String sizeText = indexLine.substring(start);
+   int fileSize = Integer.parseInt(sizeText);
 
     String basename = fileName.substring(0, fileName.length() - suffix.length());
     int tidx = tileForBaseName(basename);
@@ -97,8 +97,9 @@ private static final int degrees = 5;
       scanExistingFiles(new File(args[0]));
     }
     StringBuilder sb = new StringBuilder();
+    int eachLineValue = 12;
     for (int tidx = 0; tidx < tileSizes.length; tidx++) {
-      if ((tidx % 12) == 0) sb.append("\n        ");
+      if ((tidx % eachLineValue) == 0) sb.append("\n        ");
       sb.append(tileSizes[tidx]).append(',');
     }
     System.out.println(sb);
