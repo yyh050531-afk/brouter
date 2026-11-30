@@ -80,10 +80,12 @@ private static final int degrees = 5;
       return;
     }
 
-    String fileName = indexLine.substring(indexLine.indexOf('"') + 1, indexLine.lastIndexOf('"'));
-   int start = indexLine.lastIndexOf(" ") + 1;
-   String sizeText = indexLine.substring(start);
-   int fileSize = Integer.parseInt(sizeText);
+    int fileStart = indexLine.indexOf('"') + 1;
+    int fileLast = indexLine.lastIndexOf('"');
+    String fileName = indexLine.substring(fileStart, fileLast);
+    int start = indexLine.lastIndexOf(" ") + 1;
+    String sizeTextFormate = indexLine.substring(start);
+    int fileSize = Integer.parseInt(sizeTextFormate);
 
     String basename = fileName.substring(0, fileName.length() - suffix.length());
     int tidx = tileForBaseName(basename);
